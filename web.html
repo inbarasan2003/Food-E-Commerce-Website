@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <div class="header">
+        <h1 class="logo">HellFood</h1>
+        <div class="nav">
+            <a href="#section" class="a">Home</a>
+            <a href="#about" class="a">About</a>
+            <a href="#Tending" class="a">Trending</a>
+            <a href="#Special" class="a">Special</a>
+            <a href="#Contact" class="a">Contact</a>
+            <a href="#" class="a" onclick="openCart(event)">Cart</a>
+
+           
+        </div>
+    </div>
+    
+    <div class="cart" id="cart-page">
+        <p class="cart-p" onclick="clo()">❌</p>
+        <h3 class="cart-title">Order Section:</h3>
+        <div id="cart-div" class="cart-empty">Your Cart is Empty!..</div>
+        <h3 class="cart-t">Total : <span id="total">0</span></h3>
+        <span>
+        <button onclick="submit()" class="or-btn">Order</button>
+        <button onclick="cleare()" class="cl-btn">Clear</button>
+        </span>
+   
+    </div>
+    <div class="section" id="section">
+        <div class="con">
+            <p>Big Sale 50% Discount</p>
+            <h1>Fresh from The Kitchen</h1>
+            <h1>To You Table</h1>
+            <button class="bbo" id="bbo">Shop Now</button>
+        </div>
+
+    </div>
+
+    <div class="oop" id="about">
+        <div class="man">
+            <span id="b"><i>Best Quality</i></span>
+            <p class="ab-p"><i>A beautifully crafted dish made with premium ingredients and expert technique.</i></p>
+            <p class="ab-p"><i>A luxurious mix of classic and modern flavors for a truly royal experience.</i></p>
+        </div>
+
+         <div class="man">
+            <span id="a-g"><i>Master Chefs</i></span>
+            <p class="ch-a">Chef Marco DeLuca.</p>
+            <p class="ch-a">Chef Elena Winters.</p>
+        </div>
+
+         <div class="man">
+            <span id="a-b"><i>Taste Food</i></span>
+            <p class="ab-p"><i>Smooth, rich, and comfortingly creamy in every spoonful.</i></p>
+            <p class="ab-p"><i>Crispy, flavorful, and perfectly cooked to satisfy every craving.</i></p>
+        </div>
+    </div>
+
+    <div class="sec">
+        <div class="vegi">
+            <img class="d0 d00" src="veg-main.jpg" alt="">
+            <div class="de">
+                     <p class="d1"><i>Veg Dish</i></p>
+           <li class="d2 "><i>Rice</i></li>
+           <li class="d3"><i>& Sambar</i></li>
+            </div>
+          
+        </div>
+        <div class="noni">
+            <img class="d0" src="leg.jpg" alt="">
+            <div class="de">
+                 <p class="d1"><i>Non-Veg Dish</i></p>
+              <li class="d2"><i>Chicken 65</i></li>
+           <li class="d3"><i>& Biriyany</i></li>
+            </div>
+            
+        </div>
+    </div>
+
+    <h1 class="hh" id="Tending"><i>Trending Product</i></h1>
+
+    <div class="lik">
+        <button class="veg" id="vegb"><i>VEG</i></button>
+        <button class="new" id="newb"><i>NEW ARRIVAL</i></button>
+        <button class="non" id="nonb"><i>NON VEG</i></button>
+    </div>
+    <div class="new-g" id="new-g">
+           <div class="grid" >
+        <div class="card">
+            <div class="img">
+                <img src="boiled-egg.jpg" alt="">
+            </div>
+            <div class="detail">
+                
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Boiled Egg</i></h4>
+                <h4 class="price"><i>Price : 10-/</i></h4>
+                <button class="new-btn" id="b1"  onclick="add(this,'Egg',10,'boiled-egg.jpg')">Order now</button>
+                
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="bonda.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Masala Ball</i></h4>
+                <h4 class="price"><i>Price : 30-/</i></h4>
+                 <button class="new-btn" id="b1"  onclick="add(this,'Masala Ball',30,'bonda.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="burger.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Burger</i></h4>
+                <h4 class="price"><i>Price : 120-/</i></h4>
+                 <button class="new-btn" class="tn" onclick="add(this,'Burgur',120,'burger.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="cakes.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Cream Cake</i></h4>
+                <h4 class="price"><i>Price : 300-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Cream Cake',300,'cakes.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="donat.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Donat</i></h4>
+                <h4 class="price"><i>Price : 145-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Donat',145,'donat.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="gem.cake.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Gem Cake</i></h4>
+                <h4 class="price"><i>Price : 260-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Gem cake',260,'gem.cake.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="ice-cream.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Ice Cream</i></h4>
+                <h4 class="price"><i>Price : 90-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Ice-Cream',90,'ice-cream.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="card">
+            <div class="img">
+                <img src="juice.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Fresh Juice</i></h4>
+                <h4 class="price"><i>Price : 70-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Fresh-Juice',70,'juice.jpg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="card">
+            <div class="img">
+                <img src="onion chips.jpeg" alt="">
+            </div>
+            <div class="detail" id="chi">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Chips</i></h4>
+                <h4 class="price"><i>Price : 20-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Onion-Chips',20,'onion chips.jpeg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="card">
+            <div class="img">
+                <img src="momos.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Momos</i></h4>
+                <h4 class="price"><i>Price : 50-/</i></h4>
+                 <button class="new-btn" onclick="add(this,'Momos',50,'momos.jpg')">Order now</button>
+            </div>
+        </div>
+        <button class="mm" id="bb">View All</button>
+    </div>
+    <div class="view" id="view">
+    <div class="view-grid">
+        <div class="view-card">
+             <div class="img">
+                <img src="lays.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Tomato Lays</i></h4>
+                <h4 class="price"><i>Price : 50-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Lays',50,'lays.jpeg')">Order now</button>
+            </div>
+        </div>
+        
+
+        <div class="view-card">
+             <div class="img">
+                <img src="chip.jpeg" alt="">
+            </div>
+            <div class="detail j1">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Chips</i></h4>
+                <h4 class="price"><i>Price : 43-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Chips',80,'chip.jpeg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="view-card">
+             <div class="img">
+                <img src="spicychips.jpeg" alt="">
+            </div>
+            <div class="detail kl">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Kurkure </i></h4>
+                <h4 class="price"><i>Price : 40-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Kurkure',70,'spicychips.jpeg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="view-card">
+             <div class="img">
+                <img src="pups.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Pups</i></h4>
+                <h4 class="price"><i>Price : 35-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Pups',30,'pups.jpg')">Order now</button>
+            </div>
+        </div>
+        
+
+        <div class="view-card">
+             <div class="img">
+                <img src="saled.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Saled</i></h4>
+                <h4 class="price"><i>Price : 100-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Saled',100,'saled.jpg')">Order now</button>
+            </div>
+        </div>
+        
+
+        <div class="view-card">
+             <div class="img">
+                <img src="samosa.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Samosa</i></h4>
+                <h4 class="price"><i>Price : 20-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Samosa',30,'samosa.jpg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="view-card">
+             <div class="img">
+                <img src="sweets.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Sweets</i></h4>
+                <h4 class="price"><i>Price : 80-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Sweets',80,'sweets.jpg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="view-card">
+             <div class="img">
+                <img src="tofe.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Tofe</i></h4>
+                <h4 class="price"><i>Price : 129-/</i></h4>
+                 <button class="new-btn" id="ttm" onclick="add(this,'Tofe',120,'tofe.jpg')">Order now</button>
+            </div>
+        </div>
+       
+        
+        <div class="view-card">
+             <div class="img">
+                <img src="paani-puri.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Paani Puri</i></h4>
+                <h4 class="price"><i>Price : 30-/</i></h4>
+                 <button class="new-btn" id="ppm" onclick="add(this,'Paani-puri',30,'paani-puri.jpeg')">Order now</button>
+            </div>
+        </div>
+        
+      
+
+
+       
+    </div>
+    </div>
+    </div>
+
+     <div class="non-g" id="non-g">
+           <div class="non-grid" >
+        <div class="non-card">
+            <div class="img">
+                <img src="images (9).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Chicken Gravy</i></h4>
+                <h4 class="price"><i>Price : 180-/</i></h4>
+                <button class="non-btn" id="ccm" onclick="add(this,'Chicken Gravy',180,'images (9).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="leg.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Chicken Leg</i></h4>
+                <h4 class="price"><i>Price : 150-/</i></h4>
+                <button class="non-btn" id="ccm" onclick="add(this,'Chicken-Leg',150,'leg.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="download (4).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Grilled Leg</i></h4>
+                <h4 class="price"><i>Price : 190-/</i></h4>
+                <button class="non-btn" id="ccm" onclick="add(this,'Grilled-leg',180,'download (4).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="download (5).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Chicken biriyani</i></h4>
+                <h4 class="price"><i>Price : 220-/</i></h4>
+                <button class="non-btn" id="ccm" onclick="add(this,'Chicken-Biriyani',220,'download (5).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="mutton-gravy.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Mutton Gravy</i></h4>
+                <h4 class="price"><i>Price : 300-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'Mutton-Gravy',300,'mutton-gravy.jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="images (19).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Mutton soup</i></h4>
+                <h4 class="price"><i>Price : 100-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'Mutton-Soup',100,'images (19).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="images (16).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Hydrabad Biriyani</i></h4>
+                <h4 class="price"><i>Price : 290-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'Hydrabad-Biriyani',290,'images (16).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="non-card">
+            <div class="img">
+                <img src="images (22).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>KFC Leg</i></h4>
+                <h4 class="price"><i>Price : 280-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'KFC-Leg',280,'images (22).jpeg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="non-card">
+            <div class="img">
+                <img src="download (10).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Mutton Biriyani</i></h4>
+                <h4 class="price"><i>Price : 350-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'Mutton-Biriyani',350,'download (10).jpeg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="non-card">
+            <div class="img">
+                <img src="images (14).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Chicken Meals</i></h4>
+                <h4 class="price"><i>Price : 400-/</i></h4>
+                <button class="non-btn" id="m-b" onclick="add(this,'Chicken-Meals',400,'images (14).jpeg')">Order now</button>
+            </div>
+        </div>
+        <button class="mm" id="no">View All</button>
+    </div>
+    <div class="non-view" id="non-view">
+    <div class="non-view-grid">
+        <div class="non-view-card">
+             <div class="img">
+                <img src="fish fry.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Fish Fry</i></h4>
+                <h4 class="price"><i>Price : 150-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Fish-Fry',150,'fish fry.jpeg')">Order now</button>
+            </div>
+        </div>
+        
+
+       
+
+        <div class="non-view-card">
+             <div class="img">
+                <img src="download (13).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>KFC Combo</i></h4>
+                <h4 class="price"><i>Price : 380-/</i></h4>
+                <button class="non-btn" onclick="add(this,'KFC-Combo',380,'download (13).jpeg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="non-view-card">
+             <div class="img">
+                <img src="images (7).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Chinken Leg</i></h4>
+                <h4 class="price"><i>Price : 200-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Chicken-Leg',200,'images (7).jpeg')">Order now</button>
+            </div>
+        </div>
+        
+
+       
+        
+
+        <div class="non-view-card">
+             <div class="img">
+                <img src="images (13).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Spicy Biriyani</i></h4>
+                <h4 class="price"><i>Price : 280-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Spicy-Biriyani',280,'images (13).jpeg')">Order now</button>
+            </div>
+        </div>
+       
+
+        <div class="non-view-card">
+             <div class="img">
+                <img src="images (10).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Chicken Kabab</i></h4>
+                <h4 class="price"><i>Price : 200-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Grilled-leg',200,'images (10).jpeg')">Order now</button>
+            </div>
+        </div>
+       
+       
+    </div>
+    </div>
+    </div>
+
+    <div class="veg-g" id="veg-g">
+           <div class="veg-grid" >
+      <div class="veg-card">
+             <div class="img">
+                <img src="roti.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Naan</i></h4>
+                <h4 class="price"><i>Price : 50-/</i></h4>
+                <button class="veg-btn" id="v-b" onclick="add(this,'Roti',50,'roti.jpeg')">Order now</button>
+            </div>
+        </div>
+
+          
+
+          <div class="veg-card">
+            <div class="img">
+                <img class="pas" src="paneer-rice.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Paneer Rise</i></h4>
+                <h4 class="price"><i>Price : 90-/</i></h4>
+                <button id="b-p" class="veg-btn" onclick="add(this,'Paneer-Rice',90,'paneer-rice.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="veg-card">
+            <div class="img">
+                <img src="veg-sambar.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Veg Gravy</i></h4>
+                <h4 class="price"><i>Price : 88-/</i></h4>
+                <button id="b-p" class="veg-btn" onclick="add(this,'Veg-Gravy',90,'veg-sambar.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="veg-card">
+            <div class="img">
+                <img src="dhaal.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Dhaal</i></h4>
+                <h4 class="price"><i>Price : 80-/</i></h4>
+                <button class="veg-btn" onclick="add(this,'Dhaal',80,'dhaal.jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="veg-card">
+            <div class="img">
+                <img src="veg-main.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Meals</i></h4>
+                <h4 class="price"><i>Price : 120-/</i></h4>
+                <button id="b-p" class="veg-btn" onclick="add(this,'Meals',120,'veg-main.jpg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="veg-card">
+            <div class="img">
+                <img src="images (25).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Idly</i></h4>
+                <h4 class="price"><i>Price : 30-/</i></h4>
+                <button class="veg-btn" onclick="add(this,'Idly',30,'images (25).jpeg')">Order now</button>
+            </div>
+        </div>
+
+          <div class="veg-card">
+            <div class="img">
+                <img src="images (28).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Masala Dosa</i></h4>
+                <h4 class="price"><i>Price : 70-/</i></h4>
+                <button class="veg-btn" onclick="add(this,'Masala-Dosa',70,'images (28).jpeg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="veg-card">
+            <div class="img">
+                <img src="curd.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Fried Rice</i></h4>
+                <h4 class="price"><i>Price : 90-/</i></h4>
+                <button class="veg-btn" onclick="add(this,'Curd-rice',60,'curd.jpeg')">Order now</button>
+            </div>
+        </div>
+
+         <div class="veg-card">
+            <div class="img">
+                <img src="veg-biriyani.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Maagi</i></h4>
+                <h4 class="price"><i>Price : 70-/</i></h4>
+                <button class="veg-btn" onclick="add(this,'Veg-Biriyani',90,'veg-biriyani.jpeg')">Order now</button>
+            </div>
+        </div>
+
+
+
+         <div class="veg-card">
+             <div class="img">
+                <img src="veg-noodles.jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐☆☆</h4>
+                <h4 class="name"><i>Veg Noodles</i></h4>
+                <h4 class="price"><i>Price : 110-/</i></h4>
+                <button class="veg-btn" id="v-b" onclick="add(this,'Veg-Noodles',110,'veg-noodles.jpeg')">Order now</button>
+            </div>
+        </div>
+        
+    </div>
+    <button class="bb" id="ve">View All</button>
+       
+    </div>
+    </div>
+    </div>
+
+ 
+
+    <div class="pho">
+        <div class="all">
+            <div class="im"></div>
+            <li>Elizle Nocols</li>
+        </div>
+        <p class="pp">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eveniet fugit eligendi ullam nisi recusandae suscipit consectetur officiis reiciendis itaque omnis quod, pariatur repudiandae, amet corrupti dicta quisquam voluptas iure optio, officia autem ipsum. Sit fugiat voluptas cum labore dicta ab.</p>
+    </div>
+
+    <h1 class="sp" id="Special"><i>Special Products</i></h1>
+
+    <div class="sp-grid" >
+        <div class="sp-card">
+             <div class="img">
+                <img src="tofe.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">rating 4.5</h4>
+                <h4 class="name"><i>Tofe</i></h4>
+                <h4 class="price"><i>Price : 90-/</i></h4>
+                <button class="non-btn" onclick="add(this,'tofe',90,'tofe.jpg')">ADD</button>
+            </div>
+        </div>
+
+         <div class="sp-card">
+             <div class="img">
+                <img src="cakes.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Cakes</i></h4>
+                <h4 class="price"><i>Price : 300-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Cakes',300,'cakes.jpg')">ADD</button>
+            </div>
+        </div>
+
+         <div class="sp-card">
+             <div class="img">
+                <img src="juice.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Juice</i></h4>
+                <h4 class="price"><i>Price : 80-/</i></h4>
+                <button class="non-btn" onclick="add(this,'juice',80,'juice.jpg')">ADD</button>
+            </div>
+        </div>
+
+         <div class="sp-card">
+             <div class="img">
+                <img src="momos.jpg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐☆</h4>
+                <h4 class="name"><i>Momos</i></h4>
+                <h4 class="price"><i>Price : 60-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Momos',60,'momos.jpg')">ADD</button>
+            </div>
+        </div>
+
+         <div class="sp-card">
+             <div class="img">
+                <img src="download (4).jpeg" alt="">
+            </div>
+            <div class="detail">
+                <h4 class="rating">⭐⭐⭐⭐⭐</h4>
+                <h4 class="name"><i>Grilled Leg</i></h4>
+                <h4 class="price"><i>Price : 300-/</i></h4>
+                <button class="non-btn" onclick="add(this,'Grilled-leg',300,'download (4).jpeg')">ADD</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="im-grid">
+        <div class="bi"></div>
+        <div class="s1"></div>
+        <div class="s2"></div>
+    </div>
+
+    <h1 class="sj" ><i>From The Blog</i></h1>
+
+    <div class="bl-grid">
+        <div class="bl-card">
+             <div class="img">
+                <img src="4117465.jpg" alt="">
+            </div>
+            <div class="detail-1">
+                <i>
+                <h4 class="rating1">Lorem ipsum dolor sit amet.</h4>
+                <h4 class="name1">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sequi, veniam..</h4>
+                <h4 class="price1">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</h4>
+                </i>
+            </div>
+        </div>
+
+        <div class="bl-card">
+             <div class="img">
+                <img class="" src="4883079.jpg" alt="">
+            </div>
+            <div class="detail-1">
+                <i>
+                <h4 class="rating1">Lorem ipsum dolor sit amet.</h4>
+                <h4 class="name1">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sequi, veniam..</h4>
+                <h4 class="price1">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</h4>
+                </i>
+            </div>
+        </div>
+
+        <div class="bl-card">
+             <div class="img">
+                <img src="462860.jpg" alt="">
+            </div>
+            <div class="detail-1">
+                <i>
+                <h4 class="rating1">Lorem ipsum dolor sit amet.</h4>
+                <h4 class="name1">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sequi, veniam..</h4>
+                <h4 class="price1">Lorem ipsum dolor sit, amet consectetur adipisicing elit.</h4>
+                </i>
+            </div>
+        </div>
+    </div>
+
+    <div class="foo-se">
+        <h1 class="foo-h1"> <span class="s">S</span>ubscribe Our Newsletter</h1>
+        <input type="search" placeholder="Your email" id="inp">
+        <button id="rroi">Submit</button>
+        <button id="subs">SUBSCRIBE</button>
+    </div>
+    <div class="footer" id="Contact">
+        <div class="foo-n">
+            <h1>HelloWeb</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur hic molestias rerum, quis quibusdam expedita ab id sapiente rem quam recusandae, fugit dolore cumque a iusto quod iure quas? Excepturi!</p>
+        </div>
+        <div class="foo-inf">
+            <span>Information</span>
+            <li>Search</li>
+            <li>Delivery Information</li>
+            <li>FAQs</li>
+            <li>Privacy Policy</li>
+            <li>Shipping</li>
+            <li>Gift Certificate</li>
+            <li>Order History</li>
+        </div>
+
+        <div class="foo-quic">
+            <span>Quick Links</span>
+            <li>Terms And Condition</li>
+            <li>Support</li>
+            <li>Size Chart</li>
+            <li>About Us</li>
+            <li>Contact</li>
+            <li>Downloads</li>
+        </div>
+
+        <div class="foo-con">
+            <span>Contact Us</span>
+            <li>33 New Ramapuram,</li>
+            <li>Chennai 600082</li>
+            <li>Foodshell@gmail.com</li>
+            <li>(+91)012-454-8987</li>
+        </div>
+    </div>
+
+
+    <script src="web1.js"></script>
+</body>
+</html>
